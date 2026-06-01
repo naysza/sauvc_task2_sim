@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4" main_tree_to_execute="SAUVC_Task2_Target_Acquisition">
+
+  <BehaviorTree ID="SAUVC_Task2_Target_Acquisition">
+    <Sequence name="TargetAcquisitionMission">
+
+      <DiveToDepth
+        target_depth="{operational_depth}"
+        depth_tol="0.10"
+        timeout_sec="60.0"
+        name="Dive_To_Target_Depth" />
+
+      <SearchTargetZone
+        search_yaw_speed="0.20"
+        search_surge_speed="0.10"
+        timeout_sec="45.0"
+        name="Search_For_Drums_Or_Pinger" />
+
+      <SelectTargetDrum
+        prefer_pinger="true"
+        name="Select_Target_Drum" />
+
+      <AlignAboveDrum
+        offset_tol_px="18.0"
+        range_tol_m="0.12"
+        target_range_m="0.55"
+        visual_yaw_kp="0.004"
+        visual_surge_kp="0.45"
+        pinger_yaw_kp="0.020"
+        timeout_sec="35.0"
+        name="Align_Above_Selected_Drum" />
+
+      <DropBall
+        hold_sec="1.5"
+        name="Drop_Ball" />
+
+      <VerifyBallDropped
+        timeout_sec="8.0"
+        name="Verify_Ball_Dropped" />
+
+    </Sequence>
+  </BehaviorTree>
+
+</root>

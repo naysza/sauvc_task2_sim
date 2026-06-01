@@ -1,0 +1,4 @@
+task2_bt_executor:
+  ros__parameters:
+    tick_rate_hz: 10.0
+    operational_depth: 1.0
